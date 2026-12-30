@@ -615,7 +615,7 @@ h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute
       const r = await fetch("lessons/index.json", {cache:"no-cache"}); idx = await r.json();
     }catch(e){ view.innerHTML = '<div class="empty"><p>Can\'t reach your lessons. Check your connection and reopen the app.</p></div>'; return; }
     if(!pass){ lockScreen(""); return; }
-    let key; const dates = [...idx.dates].sort().reverse();
+    let key; const dates = idx.dates.filter(d => d <= today).sort().reverse(); // lessons are added a few days early; show each on its day
     try{ key = await keyFor(pass); if(dates.length) lessons = [await decryptLesson(key, dates[0])]; }
     catch(e){ store.set("dc-pass", null); lockScreen(fresh ? "That passcode didn't work. Try again." : ""); return; }
     store.set("dc-pass", pass);
